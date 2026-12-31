@@ -14,8 +14,15 @@
 
     <!-- Use the assemblies that ship with Windows so no targeting pack is needed. -->
     <FrameworkPathOverride>$(WINDIR)\Microsoft.NET\Framework\v4.0.30319</FrameworkPathOverride>
+    <!-- Look nowhere else. PCs with .NET 3.5 would otherwise mix in its old WPF files. -->
+    <AssemblySearchPaths>$(FrameworkPathOverride);$(FrameworkPathOverride)\WPF</AssemblySearchPaths>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
   </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>False</Private>
+    </Reference>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Version.cs">
       <Link>Version.cs</Link>
