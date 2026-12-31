@@ -30,5 +30,5 @@ jobs:
           if ($published -contains $tag) {
             "$tag is already published"
           } else {
-            gh release create $tag dist\ZackSetup.exe dist\Zack.exe --target $env:GITHUB_SHA --title "Zack $tag" --generate-notes
+            gh release create $tag dist\ZackSetup.exe --target $env:GITHUB_SHA --title "Zack $tag" --generate-notes
           }
