@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Zack</RootNamespace>
+    <AssemblyName>Zack</AssemblyName>
+    <ApplicationIcon>zack.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <Import Project="..\Shared.props"/>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Xaml"/>
+    <Reference Include="WindowsBase"/>
+    <Reference Include="PresentationCore"/>
+    <Reference Include="PresentationFramework"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"/>
+    <Page Include="ColorPicker.xaml"/>
+    <Page Include="MainWindow.xaml"/>
+    <Page Include="Preview.xaml"/>
+    <Page Include="Styles.xaml"/>
+    <Compile Include="*.cs"/>
+    <Compile Include="Core\*.cs"/>
+    <Resource Include="zack.ico"/>
+    <EmbeddedResource Include="*.json">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

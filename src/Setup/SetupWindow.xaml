@@ -1,0 +1,22 @@
+<Window x:Class="Zack.Setup.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zack Setup" Width="440" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource AppWindow}" Icon="zack.ico">
+    <StackPanel Margin="28,26,28,24">
+        <DockPanel>
+            <Image x:Name="Logo" Width="56" Height="56" DockPanel.Dock="Left" Margin="0,0,16,0"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Zack" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock x:Name="VersionText" Style="{StaticResource Label}"/>
+            </StackPanel>
+        </DockPanel>
+        <TextBlock Margin="0,18,0,0" TextWrapping="Wrap" LineHeight="20"
+                   Text="Themes, fonts and more for your terminal. Installs just for you, no admin rights needed."/>
+        <CheckBox x:Name="DesktopBox" Content="Add a desktop shortcut" Margin="0,18,0,0"/>
+        <TextBlock x:Name="Status" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,14,0,0" Visibility="Collapsed"
+                   AutomationProperties.LiveSetting="Assertive"/>
+        <Button x:Name="InstallButton" Content="Install" IsDefault="True" Style="{StaticResource Primary}" Margin="0,20,0,0" Click="Install_Click"/>
+    </StackPanel>
+</Window>
